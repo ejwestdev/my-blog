@@ -92,36 +92,49 @@ a:hover {
   color: var(--dimmed);
 }
 
-.home-intro h2 {
-  margin: 4rem 0 0.75rem 0;
+.recent-posts {
+  margin-top: 4rem;
+}
+
+.recent-posts h2 {
+  margin: 0 0 0.75rem 0;
   padding-bottom: 0.5rem;
   border-bottom: 1px dotted var(--border);
 }
 
-.recent-list {
-  list-style: none;
-  padding: 0;
+.recent-posts-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
-.recent-list li {
+.post-bar {
   display: grid;
-  grid-template-columns: 12rem max-content;
+  grid-template-columns: 12rem minmax(0, 1fr);
   align-items: baseline;
-  margin: 0;
+  width: 100%;
   padding: 0.6rem 0;
+  background-color: transparent;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
-.recent-list li + li {
+.post-bar + .post-bar {
   border-top: 1px dotted var(--border);
 }
 
-.recent-list .post-date {
+.post-bar:hover {
+  background-color: var(--surface-hover);
+  text-decoration: none;
+}
+
+.post-bar-date {
   color: var(--dimmed);
   font-size: 0.875rem;
 }
 
-.recent-list a:hover {
-  text-underline-offset: 2px;
+.post-bar-title {
+  color: var(--link-active);
 }
 
 .projects-holder {

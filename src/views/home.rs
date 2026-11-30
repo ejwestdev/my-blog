@@ -18,16 +18,21 @@ pub fn Home() -> Element {
             }
             p { class: "muted", "This blog is where I share my projects and talk about what I'm up to." }
 
-            h2 { "Recent" }
-            ul { class: "recent-list",
-                {posts.iter().rev().map(|post| {
-                    rsx! {
-                        li {
-                            span { class: "post-date", "{post.date}" }
-                            Link { to: Route::Blog { id: post.id }, "{post.title}" }
+            section { class: "recent-posts",
+                h2 { "Recent" }
+                div { class: "recent-posts-stack",
+                    {posts.iter().rev().map(|post| {
+                        rsx! {
+                            Link {
+                                key: "{post.id}",
+                                class: "post-bar",
+                                to: Route::Blog { id: post.id },
+                                span { class: "post-bar-date", "{post.date}" }
+                                span { class: "post-bar-title", "{post.title}" }
+                            }
                         }
-                    }
-                })}
+                    })}
+                }
             }
         }
     }

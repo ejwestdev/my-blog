@@ -33,7 +33,7 @@ fn App() -> Element {
     use_effect(move || {
         document::eval(
             r#"(function () {
-                if (window.__cssReadyWatch) return; // install the watcher only once
+                if (window.__cssReadyWatch) return;
                 window.__cssReadyWatch = true;
                 var root = document.documentElement;
                 var pending = 0;
@@ -44,7 +44,7 @@ fn App() -> Element {
                     if (observer) observer.disconnect();
                 }
                 function watch(link) {
-                    if (watched.has(link) || link.sheet) return; // already loaded and applied
+                    if (watched.has(link) || link.sheet) return;
                     watched.add(link);
                     pending++;
                     var done = function () {
@@ -55,7 +55,6 @@ fn App() -> Element {
                     link.addEventListener('load', done);
                     link.addEventListener('error', done);
                 }
-                // Stylesheets injected after this effect runs (the normal case).
                 observer = new MutationObserver(function (mutations) {
                     mutations.forEach(function (m) {
                         m.addedNodes.forEach(function (node) {
