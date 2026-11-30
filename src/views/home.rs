@@ -1,13 +1,11 @@
 use crate::Route;
 use dioxus::prelude::*;
-use std::cmp::Reverse;
 
 use crate::views::content;
 
 #[component]
 pub fn Home() -> Element {
-    let mut posts = content::all_posts();
-    posts.sort_by_key(|k| Reverse(k.id));
+    let posts = content::all_posts();
 
     rsx! {
         div { class: "home-intro",
@@ -22,7 +20,7 @@ pub fn Home() -> Element {
 
             h2 { "Recent" }
             ul { class: "recent-list",
-                {posts.iter().map(|post| {
+                {posts.iter().rev().map(|post| {
                     rsx! {
                         li {
                             span { class: "post-date", "{post.date}" }
@@ -32,6 +30,5 @@ pub fn Home() -> Element {
                 })}
             }
         }
-
     }
 }

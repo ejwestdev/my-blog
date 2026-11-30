@@ -13,7 +13,7 @@ pub fn Projects() -> Element {
             div { class: "projects-holder",
                 {projects.iter().map(|project| {
                     rsx! {
-                        ProjectCard { key: "{project.slug}", project: project.clone() }
+                        ProjectCard { key: "{project.slug}", project: *project }
                     }
                 })}
             }

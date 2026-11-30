@@ -1,6 +1,6 @@
 [application]
 [web.wasm-opt]
-level = "4"
+level = "z"
 
 [web.watcher]
 
